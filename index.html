@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Romantic Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 105, 135, 0.5);
+      overflow: hidden;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .Left {
+      flex: 1;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .Left h1 {
+      color: #ff3366;
+      margin-bottom: 10px;
+    }
+
+    .Left input {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .Left button {
+      background-color: #ff3366;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .Left button:hover {
+      background-color: #e60050;
+    }
+
+    .Right {
+      flex: 1;
+      background: #ffe6eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .Right img {
+      max-width: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 105, 135, 0.6);
+    }
+
+    /* Hidden menu until login */
+    .menu {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .menu a {
+      margin: 0 25px;
+      text-decoration: none;
+      color: #ff3366;
+      font-weight: bold;
+      font-size: 28px;
+    }
+
+    /* Forgot password box */
+    .forgot-box {
+      display: none;
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #ff3366;
+      border-radius: 8px;
+      background: #ffe6eb;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 8s infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 60px;
+      height: 80px;
+      background: pink;
+      border-radius: 50%;
+      animation: rise 10s infinite;
+    }
+    @keyframes rise {
+      0% { bottom: -100px; opacity: 0; }
+      50% { opacity: 1; }
+      100% { bottom: 110vh; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Box -->
+  <div class="container" id="loginBox">
+    <div class="Left">
+      <h1>💖 Fill Our Anniversary Date 💖</h1>
+      <div>If you forgot, you can request by kiss 😘</div>
+
+      <!-- Form so Enter key works -->
+      <form onsubmit="validateLogin(); return false;">
+        <input type="text" id="username" placeholder="Enter username"/>
+        <input type="password" id="password" placeholder="Enter password"/>
+        <button type="submit">Sign in</button>
+      </form>
+
+      <!-- Forgot Password -->
+      <div class="forgot" onclick="showForgotBox()" style="margin-top:10px; color:#ff3366; cursor:pointer;">
+        Forgot Password?
+      </div>
+
+      <!-- Hidden forgot password box -->
+      <div class="forgot-box" id="forgotBox">
+        <p>Type secret word and tick box:</p>
+        <input type="text" id="secretWord" placeholder="Enter secret word"/>
+        <label><input type="checkbox" id="revealCheck"/> Reveal password</label>
+        <button onclick="revealPassword()">Show</button>
+        <p id="realPassword" style="color:#ff3366; font-weight:bold;"></p>
+      </div>
+    </div>
+
+    <div class="Right">
+      <img src="photo_2026-06-05_14-30-35.jpg" alt="Logo" class="Logo"/>
+    </div>
+  </div>
+
+  <!-- Menu appears after login -->
+  <div class="menu" id="menuLinks">
+    <a href="https://yelmannaung89.github.io/Our-Photos/">💖 Our Photos 💖</a>
+    <a href="https://yelmannaung89.github.io/Our-Memory/">💞 Our Memory 💞</a>
+    <a href="https://yelmannaung89.github.io/Our-Daily-Note/">💌 Our Daily Note 💌</a>
+  </div>
+
+  <!-- Hearts -->
+  <div class="heart" style="left:20%; animation-delay:0s;"></div>
+  <div class="heart" style="left:50%; animation-delay:2s;"></div>
+  <div class="heart" style="left:80%; animation-delay:4s;"></div>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:30%; background:#ff6f91; animation-delay:1s;"></div>
+  <div class="balloon" style="left:60%; background:#ffb6c1; animation-delay:3s;"></div>
+  <div class="balloon" style="left:80%; background:#ffc0cb; animation-delay:5s;"></div>
+
+  <script>
+    function validateLogin() {
+      const username = document.getElementById('username').value.trim().toLowerCase();
+      const password = document.getElementById('password').value.trim();
+
+      if (username === "i love you mg" && password === "26.4.2026") {
+        alert("💖 Welcome, my love! 💖");
+        document.getElementById('loginBox').style.display = "none";
+        document.getElementById('menuLinks').style.display = "block";
+      } else {
+        alert("❌ Wrong username or password. Try again, my love!");
+      }
+    }
+
+    function showForgotBox() {
+      document.getElementById('forgotBox').style.display = "block";
+    }
+
+    function revealPassword() {
+      const word = document.getElementById('secretWord').value.trim();
+      const checked = document.getElementById('revealCheck').checked;
+      const output = document.getElementById('realPassword');
+
+      if (word === "RrBwrr" && checked) {
+        output.textContent = "Your password is: 26.4.2026 💖";
+      } else {
+        output.textContent = "❌ Wrong secret word or checkbox not ticked!";
+      }
+    }
+  </script>
+</body>
+</html>
